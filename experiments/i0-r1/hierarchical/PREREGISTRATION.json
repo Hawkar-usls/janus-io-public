@@ -1,0 +1,39 @@
+{
+  "schema": "janus.i0.r1.7.hierarchical_metacognition.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "prior_sha256": [
+    "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+    "0489bf3256cffc1d38e76cb651b849725530490cab940b69a2b4ed2d32b1b2c0"
+  ],
+  "seed": 17007,
+  "cases_per_cell": 12,
+  "horizons": [
+    32,
+    1024,
+    8192
+  ],
+  "regimes": [
+    "ordinary",
+    "wide_integer",
+    "late_collisions",
+    "global_collisions",
+    "repeated_queries",
+    "mixed_width"
+  ],
+  "arms": [
+    "binary",
+    "index",
+    "r15_frozen",
+    "r16_generic",
+    "r17_hybrid"
+  ],
+  "control_code_sha256": "d0c9012399a183b234ed03ba7bd064850bffcfbdc41770ac8cc69bdefb1460b7",
+  "hybrid": "reuse R1.5 lower bound; if <=5000ns binary. Probe 32 evenly spaced hashes, reject if distinct <24. Otherwise compute first 64 binary answers, estimate half remaining binary cost and cap build by min of this and frozen R1.5 cap. Incremental set build with starting 16 keys, next block estimated from worst observed CPU/key, reserve half remaining cap, clamp 1..128; check before/after every block, discard and fallback retaining prefix. Completed index queried for 64 further answers; use cheaper observed per-query route for remainder. No regime input. No new calibration.",
+  "oracle": "R1.6 independently constructed membership labels; additionally check output digests against oracle. Random arm order. All CPU and wall measured within arm; count overshoot and compare maximum, total, per abort; probe overhead and setup separately. Historical calibration partial ledger, no extrapolated payoff without observed evidence.",
+  "admission": "exact all cases; compare net CPU including setup vs both previous controls and binary; cap overshoot improvement descriptive, no hard deadline; no native claim or learning",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}
