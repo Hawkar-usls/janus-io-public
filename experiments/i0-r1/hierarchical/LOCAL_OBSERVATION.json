@@ -1,0 +1,171 @@
+{
+  "schema": "janus.i0.r1.7.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "2ec225d621f888be347afd7cdd78fd0c28584c64",
+  "benchmark_commit": "20e11c84d389de3a6cd99d858f1e7e405cb05805",
+  "benchmark_git_blob": "7804859e61e5e40f397ab15e6b02dab9495f059b",
+  "benchmark_sha256": "777bdb6b8f180584ebdb0de72cca23404c6055b54ed9ec2850b26f3bb04e18a2",
+  "prior_sha256_verified": [
+    "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+    "0489bf3256cffc1d38e76cb651b849725530490cab940b69a2b4ed2d32b1b2c0"
+  ],
+  "control_sha256": "d0c9012399a183b234ed03ba7bd064850bffcfbdc41770ac8cc69bdefb1460b7",
+  "execution": "Local Python 3.13.5 Linux x86_64; preregistration committed before execution; Git readback blob matches locally executed source",
+  "raw_result": {
+    "sha256": "bf0fdd3fe3103a4dd22cda36e6d980cc927295141fec271ed6b3669d75a8fe02",
+    "bytes": 592671,
+    "storage": "conversation artifact, not full GitHub upload"
+  },
+  "cases": 216,
+  "unique_inputs": 216,
+  "exact": 1080,
+  "setup_cpu_ns": 9860899,
+  "setup_wall_ns": 9867629,
+  "new_calibration_cpu_ns": 0,
+  "historical_partial_calibration_cpu_ns": 897193573,
+  "totals": {
+    "binary": {
+      "cpu_ns": 200613370,
+      "wall_ns": 200840657,
+      "exact": 216
+    },
+    "index": {
+      "cpu_ns": 4098747126,
+      "wall_ns": 4099408701,
+      "exact": 216
+    },
+    "r15_frozen": {
+      "cpu_ns": 120348652,
+      "wall_ns": 120558757,
+      "exact": 216
+    },
+    "r16_generic": {
+      "cpu_ns": 164836503,
+      "wall_ns": 165055272,
+      "exact": 216
+    },
+    "r17_hybrid": {
+      "cpu_ns": 129363770,
+      "wall_ns": 129583731,
+      "exact": 216
+    }
+  },
+  "regime_columns": [
+    "binary",
+    "index",
+    "r15_frozen",
+    "r16_generic",
+    "r17_hybrid"
+  ],
+  "by_regime_cpu_ns": {
+    "ordinary": [
+      25633320,
+      4903331,
+      5118061,
+      6899185,
+      8427997
+    ],
+    "wide_integer": [
+      65954493,
+      27788881,
+      27276729,
+      31960622,
+      29227097
+    ],
+    "late_collisions": [
+      26054413,
+      219540641,
+      41742023,
+      51201544,
+      39876265
+    ],
+    "global_collisions": [
+      28462317,
+      3831736054,
+      28433413,
+      57188354,
+      28574576
+    ],
+    "repeated_queries": [
+      18447563,
+      4192802,
+      4446577,
+      5745807,
+      7899815
+    ],
+    "mixed_width": [
+      36061264,
+      10585417,
+      13331849,
+      11840991,
+      15358020
+    ]
+  },
+  "budget_stats": {
+    "r15_frozen": {
+      "aborts": 48,
+      "max_overshoot_ns": 206472,
+      "sum_overshoot_ns": 3524749
+    },
+    "r16_generic": {
+      "aborts": 58,
+      "max_overshoot_ns": 879145,
+      "sum_overshoot_ns": 15583655
+    },
+    "r17_hybrid": {
+      "aborts": 59,
+      "max_overshoot_ns": 54934,
+      "sum_overshoot_ns": 804760
+    }
+  },
+  "hybrid_routes": {
+    "binary": 72,
+    "build_abort": 59,
+    "hash_reject": 24,
+    "index": 60,
+    "query_fallback": 1
+  },
+  "hybrid_probe_cpu_ns": {
+    "hash": 787146,
+    "binary": 2981482,
+    "index": 310068
+  },
+  "hybrid_reused_answers": 11584,
+  "wins": {
+    "binary": 104,
+    "index": 121,
+    "r15_frozen": 82,
+    "r16_generic": 102
+  },
+  "cost_with_setup_ns": 139224669,
+  "cost_with_history_ns": 1036418242,
+  "native": {
+    "status": "HOLD",
+    "torch_import_spec_available": true,
+    "source_commit": "9dcc1ca4085da458ce09d733579cd54349f83890",
+    "checkpoint_sha256_declared": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662",
+    "raw_download_exit": 6,
+    "blocker": "Could not resolve host raw.githubusercontent.com",
+    "weights_verified": false,
+    "native_execution": false
+  },
+  "limitations": [
+    "single environment, generated workload, no independent replication",
+    "R1.5 comparator is frozen implementation in original R1.6 code",
+    "cooperative build cap only, overshoot remains",
+    "overshoot comparison conditional on different sets of aborted tasks",
+    "no hard CPU or wall deadline; no query-phase cap",
+    "partial historical cost ledger not full lifecycle",
+    "no recalibrated coverage exam",
+    "no native JANUS or TACHYON, no live BEACON",
+    "energy, thermal, memory not measured"
+  ],
+  "verdict": "LOCAL_EXACT__BUDGET_OVERSHOOT_REDUCED__R15_COST_LEADER__NATIVE_HOLD",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "thermal": "UNKNOWN",
+  "energy": "UNKNOWN"
+}
