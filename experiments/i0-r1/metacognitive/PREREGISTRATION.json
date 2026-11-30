@@ -1,0 +1,45 @@
+{
+  "schema": "janus.i0.r1.3.metacognitive_economy.v1",
+  "scope": "OFFLINE_PROXY_MEMBERSHIP_NOT_NATIVE_TACHYON",
+  "prior_verified_artifacts": {
+    "r11": "1c62bb95caf5fca6504cdc33b128b4d0cf6b0342f9f2f795129d35e1ba3ab407",
+    "r12": "e59d3e5c9842605c3c743f3088778ddfd32a2ddb2155b95c9a7dcf4e6daea305"
+  },
+  "seeds": [
+    13001,
+    13002
+  ],
+  "sizes": [
+    4096,
+    65536
+  ],
+  "query_horizons": [
+    1,
+    32,
+    1024,
+    8192
+  ],
+  "calibration_per_bucket": 12,
+  "holdout_per_bucket": 20,
+  "arms": [
+    "baseline_bisect",
+    "always_index",
+    "sham",
+    "adaptive"
+  ],
+  "baseline": "binary search on already sorted integers",
+  "alternative": "build set and execute identical queries",
+  "oracle": "independent arithmetic membership of generated progression",
+  "decision": "per bucket lower empirical savings = minimum paired baseline minus index CPU time, minus maximum nonnegative sham overhead, minus full bucket calibration CPU / 1000 projected future batches; require lower savings > max(5000 ns, 10% median baseline); else abstain to baseline; no probabilistic coverage claimed",
+  "calibration_accounting": "includes generation, oracle, arm timings and policy statistics up to decision; record total calibration CPU and wall separately; actual 160-task net includes all calibration costs; projected 1000 per bucket is hypothetical",
+  "timing": "process_time_ns/perf_counter_ns includes per-arm route, index creation and all queries; output hashing and validation outside arm timings; random arm order",
+  "quality": "exact per-query oracle equality, all rows and input/output digests retained; any mismatch HOLD",
+  "promotion": "none; independent runner and native model required",
+  "energy": "UNKNOWN",
+  "thermal": "UNKNOWN",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}

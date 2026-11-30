@@ -1,0 +1,92 @@
+{
+  "schema": "janus.i0.r1.computational_homeostasis.v1",
+  "status": "PREREGISTRATION_OFFLINE_ONLY",
+  "date": "2026-12-01",
+  "authority": {
+    "dispatch": false,
+    "learning": false,
+    "cross_repo_write": false,
+    "scientific_promotion": false
+  },
+  "public_privacy": {
+    "private_locator": "EXPLICIT_PRIVATE_BINDING_ONLY",
+    "raw_private_export": "DENY",
+    "allowed_public_source": "measurement_bench",
+    "receipt": "strict allowlisted metadata only; no free text; quarantine until authenticated"
+  },
+  "lanes": {
+    "NATIVE_BRIDGE": {
+      "existing": "public MCP route and opt-in private substrate binding in gateway",
+      "gate": "authorized deployment readback of exact artifact digest and independently checked provenance; no implicit private access",
+      "status": "LIVE_UNVERIFIED"
+    },
+    "BEETLE_DISCOVERY": {
+      "gate": "separate public discovery direction and approved receiver; confirm source batch, destination receipt and consumer readback; private discovery only with explicit authorization and redaction",
+      "status": "DELIVERY_UNVERIFIED"
+    },
+    "TACHYON_BENCHMARK": {
+      "arms": [
+        "CONTINUOUS_BASELINE",
+        "SHAM_TIMING_CONTROL",
+        "NATIVE_GATE"
+      ],
+      "primary": "CPU nanoseconds per identical useful work result",
+      "secondary": [
+        "wall_ns",
+        "admitted",
+        "completed",
+        "rejected",
+        "output_digest",
+        "quality"
+      ],
+      "design": "freeze task IDs, seeds, workload and expected output before trial; paired randomized arm order; retain all trials; at least 30 matched triplets per independent environment; compare paired intervals and report all failures; no improvement claim unless same outputs and useful work and confidence interval excludes no benefit",
+      "status": "NOT_RUN"
+    },
+    "SNAP_I0": {
+      "design": "precommit random seeds and checked work budget; fixed null and randomized control; independent source roots required for physical inference; no pool contact or live mining",
+      "status": "NOT_RUN"
+    },
+    "THERMAL_HOMEOSTASIS": {
+      "required": [
+        "calibrated synchronized wall-power sensor",
+        "stable temperature sensor identity",
+        "ambient conditions",
+        "matched useful work",
+        "uncertainty and missingness"
+      ],
+      "missing": "UNKNOWN",
+      "status": "HOLD_LIVE_TELEMETRY_ABSENT"
+    },
+    "BEACON_INTEGRATION": {
+      "receipt": "janus.i0.r1.receipt.v1",
+      "transport": "proposed read-only metadata; durable authenticated dedup and conflict handling required before delivery",
+      "status": "OFFLINE_VALIDATOR_ONLY"
+    },
+    "PROTECTED_LEARNING": {
+      "policy": "quarantine all R1 receipts; independent review and separate authorization required before any future promotion; unknown and synthetic are never training labels",
+      "status": "HOLD"
+    }
+  },
+  "offline_exam": {
+    "script": "experiments/i0-r1/receipt_firewall.mjs",
+    "scope": "synthetic checks, not live",
+    "limitations": [
+      "in-memory dedup only",
+      "no signature or artifact retrieval validation",
+      "no runtime MCP or BEACON transport",
+      "no measured compute savings"
+    ]
+  },
+  "prior_evidence": [
+    "https://github.com/Hawkar-usls/Janus/blob/main/mcp_gateway/organism_tools.py",
+    "https://github.com/Hawkar-usls/janus-io-public/blob/main/results/a18-43/JANUS-I0-A18_43-WALL-ENERGY-THERMAL-STRICT-RESULT-2026-08-20-v1.0.json"
+  ],
+  "forbidden_claims": [
+    "SHA-256 weakness",
+    "increased proof probability",
+    "mining profit",
+    "superluminal propagation",
+    "hardware life extension",
+    "wall-energy savings without live evidence"
+  ]
+}

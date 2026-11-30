@@ -1,0 +1,46 @@
+{
+  "schema": "janus.i0.r1.8.computational_allostasis.v1",
+  "scope": "OFFLINE_PROXY",
+  "seed": 18008,
+  "cases_per_cell": 8,
+  "horizons": [
+    32,
+    1024,
+    8192
+  ],
+  "regimes": [
+    "ordinary",
+    "wide_integer",
+    "late_collisions",
+    "global_collisions",
+    "repeated_queries",
+    "mixed_width"
+  ],
+  "prior_hashes": {
+    "r15": "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+    "r17": "bf0fdd3fe3103a4dd22cda36e6d980cc927295141fec271ed6b3669d75a8fe02",
+    "code16": "d0c9012399a183b234ed03ba7bd064850bffcfbdc41770ac8cc69bdefb1460b7",
+    "code17": "777bdb6b8f180584ebdb0de72cca23404c6055b54ed9ec2850b26f3bb04e18a2"
+  },
+  "risk_profiles_ns": [
+    20000,
+    250000
+  ],
+  "risk_assignment": "alternate by trial index; independent of regime",
+  "policy": "use R1.7 historical rows by horizon only, no regime labels. Among binary and frozen R1.5/R1.6/R1.7 choose lowest historical mean CPU with historical maximum observed build-cap overshoot <= supplied risk tolerance and mean <=95% of binary; otherwise binary. Uncapped index excluded from risk-constrained portfolio. Unknown horizon -> binary. Freeze policy before holdout. No new timing calibration.",
+  "arms": [
+    "binary",
+    "index",
+    "r15_frozen",
+    "r16_generic",
+    "r17_hybrid",
+    "r18_selector"
+  ],
+  "metrics": "exact independent generated labels; measured CPU and wall including selector lookup; all arm outputs and input digests; per-case regret relative to fastest observed feasible portfolio arm (descriptive hindsight, timing noise); overshoot violations across all tasks, also max and mean; charge setup separately, cumulative prior partial calibration and actual current gain. No claim of hard deadline.",
+  "admission": "exact; report CPU and risk per profile, compare R1.5/R1.7 and binary, no promotion if risk breaches or no meaningful advantage; independent replication required",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "janus.i0.r1.2.selective.v1",
+  "scope": "PROXY_LOGIC_ONLY_NOT_NATIVE_TACHYON",
+  "calibration_seed": 12001,
+  "holdout_seed": 12002,
+  "clause_counts": [
+    8,
+    20,
+    40,
+    80
+  ],
+  "calibration_per_bucket": 10,
+  "holdout_per_bucket": 20,
+  "arms": [
+    "strong_bitmask",
+    "always_pruned",
+    "adaptive"
+  ],
+  "calibration": "select pruned only if median paired CPU ratio strong/pruned >= 1.10 and at least 8/10 wins, all exact; otherwise strong",
+  "holdout": "freeze policy before holdout; no training on holdout; measure adaptive lookup and execution; fixed random order per case; exhaustive oracle; preserve all timings and input/output hashes",
+  "primary": "exact quality all arms, paired aggregate CPU cost vs both static arms, including calibration cost separately and amortized break-even; descriptive single environment, no scientific promotion",
+  "authority": {
+    "learning": false,
+    "dispatch": false
+  },
+  "energy": "UNKNOWN",
+  "thermal": "UNKNOWN"
+}

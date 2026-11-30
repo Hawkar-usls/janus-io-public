@@ -1,0 +1,130 @@
+{
+  "schema": "janus.i0.r1.3.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "fe2d433d74d84ac5cb3d7dede71795c1ba96b151",
+  "benchmark_commit": "5bfa887451f19298b2834b03eba77a57c51596b8",
+  "benchmark_git_blob": "51d4d2ebf6c426c6e821e4950ebf753258a78e92",
+  "execution": "Local Linux Python execution; byte identity checked using Git blob SHA before execution; no independent environment",
+  "raw_result": {
+    "sha256": "1cf85c8f0a6ecabe1a987a00e31a8b82ee4a5873584b4883b8ea9ae9c6c08083",
+    "bytes": 332173,
+    "storage": "conversation attachment, not uploaded to GitHub"
+  },
+  "prior_artifacts_verified_sha256": [
+    "1c62bb95caf5fca6504cdc33b128b4d0cf6b0342f9f2f795129d35e1ba3ab407",
+    "e59d3e5c9842605c3c743f3088778ddfd32a2ddb2155b95c9a7dcf4e6daea305"
+  ],
+  "calibration": {
+    "cases": 96,
+    "exact": 288,
+    "cpu_ns": 484884750,
+    "wall_ns": 484914290
+  },
+  "holdout": {
+    "cases": 160,
+    "exact": 640,
+    "unique_inputs_total": 256,
+    "all_output_hashes_equal_oracle": true,
+    "query_answers_across_calibration_and_holdout": 2145768,
+    "adaptive_index": 60,
+    "adaptive_abstain": 100,
+    "totals": {
+      "baseline_bisect": {
+        "cpu_ns": 108323226,
+        "wall_ns": 108505844
+      },
+      "always_index": {
+        "cpu_ns": 61753475,
+        "wall_ns": 61922247
+      },
+      "sham": {
+        "cpu_ns": 109847310,
+        "wall_ns": 110023839
+      },
+      "adaptive": {
+        "cpu_ns": 30552471,
+        "wall_ns": 30717541
+      }
+    },
+    "adaptive_cpu_wins": {
+      "baseline_bisect": 105,
+      "always_index": 132,
+      "sham": 104
+    }
+  },
+  "policy": [
+    {
+      "n": 4096,
+      "h": 1,
+      "route": "baseline_bisect",
+      "projected_net_ns": -78526.172
+    },
+    {
+      "n": 4096,
+      "h": 32,
+      "route": "baseline_bisect",
+      "projected_net_ns": -278314.561
+    },
+    {
+      "n": 4096,
+      "h": 1024,
+      "route": "always_index",
+      "projected_net_ns": 99046.359
+    },
+    {
+      "n": 4096,
+      "h": 8192,
+      "route": "always_index",
+      "projected_net_ns": 1226679.58
+    },
+    {
+      "n": 65536,
+      "h": 1,
+      "route": "baseline_bisect",
+      "projected_net_ns": -4223190.207
+    },
+    {
+      "n": 65536,
+      "h": 32,
+      "route": "baseline_bisect",
+      "projected_net_ns": -840076.736
+    },
+    {
+      "n": 65536,
+      "h": 1024,
+      "route": "baseline_bisect",
+      "projected_net_ns": -748719.516
+    },
+    {
+      "n": 65536,
+      "h": 8192,
+      "route": "always_index",
+      "projected_net_ns": 859396.075
+    }
+  ],
+  "economics": {
+    "adaptive_cpu_including_calibration_ns": 515437221,
+    "net_saving_including_calibration_vs_baseline_ns": -407113995,
+    "net_saving_including_calibration_vs_always_index_ns": -453683746,
+    "projected_break_even_batches_vs_baseline": 998,
+    "projected_break_even_batches_vs_always_index": 2487,
+    "assumption": "same future case mix and measured average per-batch savings; no drift or recalibration; not observed"
+  },
+  "verdict": "LOCAL_PROXY_EXECUTION_GAIN__FULL_COST_HOLD",
+  "limitations": [
+    "empirical minimum not calibrated confidence interval",
+    "sham approximates but does not exactly reproduce adaptive lookup",
+    "index teardown and output hashing outside arm timing; memory not measured",
+    "generated arithmetic progression allows an even stronger specialized arithmetic baseline if generation structure known; not general workloads",
+    "single local environment",
+    "no native JANUS or TACHYON execution",
+    "no live BEACON delivery"
+  ],
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "energy": "UNKNOWN",
+  "thermal": "UNKNOWN"
+}

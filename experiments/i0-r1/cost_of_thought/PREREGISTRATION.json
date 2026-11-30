@@ -1,0 +1,30 @@
+{
+  "schema": "janus.i0.r1.1.cost_of_thought.v1",
+  "status": "FROZEN_BEFORE_FIRST_RUN",
+  "scope": "OFFLINE_PROXY_NOT_NATIVE_JANUS",
+  "seed": 1101,
+  "triplets_per_domain": 30,
+  "arms": [
+    "baseline",
+    "sham",
+    "optimized"
+  ],
+  "domains": {
+    "math": "64 integer GCD pairs; descending search vs Euclidean; math.gcd oracle",
+    "logic": "count 12-variable CNF satisfying assignments; full enumeration vs exact pruned DFS; bitmask oracle",
+    "neural": "integer sparse two-layer ReLU inference; dense vs zero-skipping; independent explicit matrix reference"
+  },
+  "timing": "process_time_ns and perf_counter_ns around each arm; include routing and sparse compilation; exclude oracle, data generation and serialization equally",
+  "quality": "exact equality to oracle for every arm; any mismatch invalidates domain",
+  "primary": "paired CPU ns savings vs baseline and sham; median ratios; all trials retained",
+  "statistics": "one-sided exact sign test vs each control; Bonferroni across six CPU comparisons at alpha 0.05; ties count as nonwins",
+  "order": "seeded shuffled arm order per triplet",
+  "independence": "one local execution environment only; second independent runner required before promotion",
+  "energy": "UNKNOWN",
+  "thermal": "UNKNOWN",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "janus.i0.r1.5.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "c1bc3d722a5db019640cb6234be587036fae8565",
+  "code_commit": "4ebd2df712f43f7098a74d2b2d35f8e02d669b3e",
+  "code_git_blob": "b55cb16034b1a5b6a11e5bd091ba63d4069e2bc8",
+  "code_sha256": "f0068e295cde72896a0600807d8fa87a9c31c169befa4fc489387ace50017f3d",
+  "prior_sha256_verified": "4710696b1ccb78863bb6e4fe28bd226dd785619e0c812ca76921c451da904ec6",
+  "execution": "Local Python 3.13.5 Linux x86_64; prereg committed before run, code committed after run; local Git blob SHA matches published blob",
+  "raw_result": {
+    "sha256": "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+    "bytes": 232884,
+    "storage": "conversation attachment only"
+  },
+  "train_cases": 36,
+  "calibration_cases": 60,
+  "holdout_cases": 72,
+  "unique_inputs": 168,
+  "exact_arm_results": 480,
+  "forced_fallback": {
+    "exact": 3,
+    "total": 3,
+    "keys_before_abort": 128,
+    "natural_aborts": 0
+  },
+  "setup_cpu_ns": 4132834,
+  "setup_wall_ns": 4138232,
+  "calibration_cpu_ns": 412308823,
+  "calibration_wall_ns": 412375192,
+  "totals": {
+    "binary": {
+      "cpu_ns": 55095682,
+      "wall_ns": 55191242,
+      "exact": 72
+    },
+    "index": {
+      "cpu_ns": 488916356,
+      "wall_ns": 489717176,
+      "exact": 72
+    },
+    "frozen_reuse": {
+      "cpu_ns": 362834954,
+      "wall_ns": 362966448,
+      "exact": 72
+    },
+    "immune": {
+      "cpu_ns": 35147547,
+      "wall_ns": 35221776,
+      "exact": 72
+    }
+  },
+  "by_regime_cpu_ns": {
+    "normal": {
+      "binary": 26238335,
+      "index": 4218554,
+      "frozen_reuse": 4057248,
+      "immune": 5086504
+    },
+    "hidden_hash_collisions": {
+      "binary": 28857347,
+      "index": 484697802,
+      "frozen_reuse": 358777706,
+      "immune": 30061043
+    }
+  },
+  "coverage": {
+    "normal": {
+      "covered": 36,
+      "total": 36
+    },
+    "shift": {
+      "covered": 0,
+      "total": 36
+    }
+  },
+  "microprobe": {
+    "count": 48,
+    "cpu_ns": 257160,
+    "normal_probed": 24,
+    "normal_flagged": 0,
+    "shift_probed": 24,
+    "shift_flagged": 24,
+    "shift_not_probed": 12,
+    "abstentions": 48,
+    "missed_index_wins": 0
+  },
+  "economics": {
+    "immune_with_setup_cpu_ns": 39280381,
+    "immune_with_setup_and_new_calibration_cpu_ns": 451589204,
+    "historical_r13_calibration_not_included": true,
+    "win_counts": {
+      "binary": 46,
+      "index": 48,
+      "frozen_reuse": 40
+    }
+  },
+  "native": {
+    "status": "HOLD",
+    "checkpoint_blob": "ca774f8e440be4aa7277eea89fb9a2b80c8d4f98",
+    "declared_sha256": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662",
+    "base64_payload_length": 0,
+    "bytes_verified": false,
+    "native_execution": false
+  },
+  "limitations": [
+    "single local environment; no independent runner",
+    "deliberately constructed collision signature; detector not universal and evenly spaced sampling may alias",
+    "normal coverage empirical only; not guaranteed on real workload",
+    "no natural budget aborts; forced 0ns tests only, cooperative checkpoint not deadline",
+    "no per-query index lookup interruption or total runtime limit",
+    "new calibration cost outweighs gains versus binary/frozen over observed horizon",
+    "no native JANUS/TACHYON or live BEACON",
+    "no memory/thermal/energy measurements"
+  ],
+  "verdict": "LOCAL_COLLISION_IMMUNITY_PASS__SHIFT_COVERAGE_AND_ECONOMICS_HOLD",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "janus.i0.r1.4.adaptive_thought_budget.v1",
+  "scope": "OFFLINE_PROXY_NOT_NATIVE_TACHYON",
+  "prior_sha256": "1cf85c8f0a6ecabe1a987a00e31a8b82ee4a5873584b4883b8ea9ae9c6c08083",
+  "seed": 14004,
+  "cases_per_bucket": 8,
+  "sizes": [
+    4096,
+    65536
+  ],
+  "horizons": [
+    1,
+    32,
+    1024,
+    8192
+  ],
+  "regimes": [
+    "stable_generic",
+    "certified_progression",
+    "declared_shift",
+    "unseen_horizon_256"
+  ],
+  "arms": [
+    "strong_static",
+    "always_index",
+    "frozen_reuse",
+    "budget_guard"
+  ],
+  "oracle": "independent bisect membership using Python standard library; for certified arithmetic arm exact agreement required",
+  "strong_static": "arithmetic membership only when exact progression metadata is trusted by construction, otherwise bisect",
+  "uncertainty": "per known bucket median paired baseline-minus-index CPU gain from R1.3 calibration; lower bound using 2nd smallest residual among 20 R1.3 holdout pairs (nominal one-sided 90% split-conformal under exchangeability; assess observed coverage only on stable generic new cases); subtract max nonnegative prior sham overhead",
+  "routing": "no fresh calibration; on certified progression use arithmetic; declared shift or unseen bucket fallback to bisect; otherwise require prior policy OPT and lower bound > 5000 ns and 10% prior median baseline, else bisect; decision includes actual lookup CPU in arm timing",
+  "drift": "declared metadata shift and OOD horizon only; do not claim detection of silent drift; compare frozen reuse",
+  "accounting": "CPU and wall clocks around complete execution incl route/index construction/destruction; validation and hashing outside arms equally; separately charge full prior file read/hash/policy build and historical R1.3 calibration for lifecycle; random arm order",
+  "quality": "all outputs equal oracle, all rows retained; no promotion on mismatch; descriptive results only",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "thermal": "UNKNOWN",
+  "energy": "UNKNOWN"
+}

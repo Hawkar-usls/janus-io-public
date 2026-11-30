@@ -1,0 +1,83 @@
+{
+  "schema": "janus.i0.r1.2.observation.v1",
+  "scope": "LOCAL_OFFLINE_PROXY_NO_NATIVE_OR_LIVE_AUTHORITY",
+  "source_verification": {
+    "r1_1": {
+      "commit": "37ad5d21e4515e20dc63fb08592b8de1d44d0110",
+      "blob": "638dc3020dd3b28dd8afa72a0b1e1fca45caf9a5",
+      "result_sha256": "1c62bb95caf5fca6504cdc33b128b4d0cf6b0342f9f2f795129d35e1ba3ab407",
+      "exact": 270,
+      "comparisons_passed": 6,
+      "cpu_ratios": [
+        174.29354147186837,
+        1.1759014577536324,
+        3.280212455519073
+      ],
+      "logic_losses": [
+        2,
+        8,
+        10,
+        17,
+        24,
+        25
+      ],
+      "historical_result_provenance": "UNVERIFIED_MANUAL_TRANSCRIPTION; new measured run supersedes for analysis"
+    },
+    "r1_2": {
+      "prereg_commit": "fc42db922242b1ef5b7e42d9bcc1a82de34f80ad",
+      "code_commit": "556967f6a6e3b24434606ac31be4cd60de857139",
+      "blob": "3230c1979be137d56f429da0d880e5e23b9f848b",
+      "result_sha256": "e59d3e5c9842605c3c743f3088778ddfd32a2ddb2155b95c9a7dcf4e6daea305"
+    }
+  },
+  "environment": "Python 3.13.5 Linux x86_64; local container; Git blob verified before execution",
+  "calibration": {
+    "cases": 40,
+    "exact": 80,
+    "arm_cpu_ns": 312682854
+  },
+  "holdout": {
+    "cases": 80,
+    "exact": 240,
+    "unique_inputs_across_splits": 120,
+    "policy": {
+      "8": "strong_bitmask",
+      "20": "strong_bitmask",
+      "40": "strong_bitmask",
+      "80": "strong_bitmask"
+    },
+    "totals": {
+      "strong_bitmask": {
+        "cpu_ns": 138752017,
+        "wall_ns": 138898111
+      },
+      "always_pruned": {
+        "cpu_ns": 492746548,
+        "wall_ns": 493172976
+      },
+      "adaptive": {
+        "cpu_ns": 138238582,
+        "wall_ns": 138400982
+      }
+    },
+    "adaptive_nonwins_vs_strong": 37,
+    "adaptive_nonwins_vs_pruned": 1,
+    "net_extra_cpu_ns_including_calibration_arm_cost": 312169419
+  },
+  "verdict": "HOLD_NO_ROUTING_ADVANTAGE_OVER_STRONG_STATIC_BASELINE",
+  "note": "All buckets route to same strong algorithm; small timing difference does not establish benefit. Full measured rows retained in local conversation files; digest references are not repository uploads.",
+  "native": {
+    "tachyon": "NOT_RUN",
+    "janus": "NOT_RUN_BINARY_CHECKPOINT_UNAVAILABLE_VIA_TEXT_CONNECTOR",
+    "checkpoint_declared_sha256": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662",
+    "state_blob": "cce5fb4c693b26cae1b1777cea50b3aeabdb1ee7",
+    "checkpoint_bytes_verified": false
+  },
+  "beacon": "NOT_DELIVERED",
+  "independent_replication": "HOLD",
+  "thermal": "UNKNOWN",
+  "energy": "UNKNOWN",
+  "learning_authority": false,
+  "dispatch_authority": false,
+  "scientific_promotion": false
+}

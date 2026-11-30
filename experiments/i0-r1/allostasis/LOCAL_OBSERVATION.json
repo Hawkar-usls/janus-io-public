@@ -1,0 +1,163 @@
+{
+  "schema": "janus.i0.r1.8.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "d2b6ee3a32177541a8cc946a3ca20e4709ecafd9",
+  "code_commit": "31ed43d51cf7165a23e637ebf377c0f48dcd0748",
+  "code_git_blob": "9a04979cdb9ece30d5fdcbe1a49df901d321adab",
+  "code_sha256": "7d9fac0d1a6f4daab454506a3cc107bb831f9b4e98cd27b470c250ba323980df",
+  "raw_result": {
+    "sha256": "c306a1a1e63a11c7c8378e7cbd18fc0807bff963941e0347656a278987ff38f2",
+    "bytes": 485435,
+    "storage": "conversation attachment; not full GitHub upload"
+  },
+  "prior_verified": [
+    "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+    "bf0fdd3fe3103a4dd22cda36e6d980cc927295141fec271ed6b3669d75a8fe02",
+    "d0c9012399a183b234ed03ba7bd064850bffcfbdc41770ac8cc69bdefb1460b7",
+    "777bdb6b8f180584ebdb0de72cca23404c6055b54ed9ec2850b26f3bb04e18a2"
+  ],
+  "cases": 144,
+  "unique_inputs": 144,
+  "exact": 864,
+  "totals": {
+    "binary": {
+      "cpu_ns": 139275569,
+      "wall_ns": 139446816,
+      "breaches": 0,
+      "max_overshoot_ns": 0
+    },
+    "index": {
+      "cpu_ns": 2872536564,
+      "wall_ns": 2873083647,
+      "breaches": null,
+      "max_overshoot_ns": null
+    },
+    "r15_frozen": {
+      "cpu_ns": 85176964,
+      "wall_ns": 85368460,
+      "breaches": 11,
+      "max_overshoot_ns": 395661
+    },
+    "r16_generic": {
+      "cpu_ns": 133119492,
+      "wall_ns": 133274659,
+      "breaches": 22,
+      "max_overshoot_ns": 2171355
+    },
+    "r17_hybrid": {
+      "cpu_ns": 89781286,
+      "wall_ns": 89957005,
+      "breaches": 5,
+      "max_overshoot_ns": 149625
+    },
+    "r18_selector": {
+      "cpu_ns": 95391361,
+      "wall_ns": 95505437,
+      "breaches": 2,
+      "max_overshoot_ns": 346087
+    }
+  },
+  "by_risk": {
+    "strict_20000": {
+      "cases": 72,
+      "r15_breaches": 8,
+      "r16_breaches": 16,
+      "r17_breaches": 5,
+      "r18_breaches": 1,
+      "r18_cpu_ns": 49593756,
+      "r18_max_overshoot_ns": 51900
+    },
+    "relaxed_250000": {
+      "cases": 72,
+      "r15_breaches": 3,
+      "r16_breaches": 6,
+      "r17_breaches": 0,
+      "r18_breaches": 1,
+      "r18_cpu_ns": 45797605,
+      "r18_max_overshoot_ns": 346087
+    }
+  },
+  "selector_counts": {
+    "binary": 96,
+    "r15_frozen": 24,
+    "r17_hybrid": 24,
+    "r16_generic": 0
+  },
+  "policy": {
+    "h32": [
+      "binary",
+      "binary"
+    ],
+    "h1024": [
+      "binary",
+      "binary"
+    ],
+    "h8192": [
+      "r17_hybrid",
+      "r15_frozen"
+    ]
+  },
+  "breach_details": [
+    {
+      "regime": "late_collisions",
+      "h": 8192,
+      "trial": 0,
+      "risk_ns": 20000,
+      "selected": "r17_hybrid",
+      "overshoot_ns": 51900
+    },
+    {
+      "regime": "late_collisions",
+      "h": 8192,
+      "trial": 3,
+      "risk_ns": 250000,
+      "selected": "r15_frozen",
+      "overshoot_ns": 346087
+    }
+  ],
+  "economy": {
+    "setup_cpu_ns": 17428668,
+    "new_calibration_cpu_ns": 0,
+    "lookup_cpu_ns": 277640,
+    "setup_inclusive_cpu_ns": 112820029,
+    "historical_partial_calibration_cpu_ns": 897193573,
+    "partial_total_ns": 1010013602,
+    "setup_inclusive_saving_vs_binary_ns": 26455540,
+    "positive_hindsight_regret_ns": 27145711,
+    "signed_hindsight_regret_ns": 26914488
+  },
+  "observer": {
+    "scope": "LOCAL_READBACK_RECOMPUTATION_NOT_INDEPENDENT",
+    "unique_input_digests": 144,
+    "oracle_hash_matches": 864,
+    "arm_cpu_sums_recomputed": true,
+    "violations_recomputed": 2
+  },
+  "native": {
+    "pr": "https://github.com/Hawkar-usls/Janus-Demiurge/pull/822",
+    "workflow_run": "https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/46539713890",
+    "observed_status": "queued",
+    "source_commit": "cbca8c18fd7df6959c3b3ea792fe2d0ba1549dfd",
+    "checkpoint_sha256_declared": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662",
+    "weight_verification": "PENDING",
+    "native_execution_confirmed": false,
+    "scope": "forward logits equivalence only, not native TACHYON"
+  },
+  "limitations": [
+    "single local synthetic environment",
+    "empirical risk selection not statistical or hard bound",
+    "index arm has no cap and not feasible portfolio control",
+    "selector wrapper timing includes output verification/hash of delegated arm, unlike other arm timers; conservative but unequal timing boundary",
+    "regret descriptive hindsight with noisy timings, not prospective benchmark",
+    "no new calibration but historical cost ledger partial",
+    "no independent observer/replication",
+    "no live BEACON or native result yet",
+    "memory, energy, thermal not measured"
+  ],
+  "verdict": "LOCAL_EXACT__RISK_BREACHES_REDUCED_NOT_ELIMINATED__R15_CPU_LEADER__NATIVE_QUEUED",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "janus.i0.r1.5.metacognitive_immunity.v1",
+  "scope": "OFFLINE_MEMBERSHIP_PROXY_NOT_NATIVE",
+  "prior_sha256": "4710696b1ccb78863bb6e4fe28bd226dd785619e0c812ca76921c451da904ec6",
+  "n": 4096,
+  "horizons": [
+    32,
+    1024,
+    8192
+  ],
+  "seeds": {
+    "train": 15001,
+    "calibration": 15002,
+    "holdout": 15003
+  },
+  "train_per_horizon": 12,
+  "calibration_per_horizon": 20,
+  "holdout_per_horizon_regime": 12,
+  "regimes": [
+    "normal",
+    "hidden_hash_collisions"
+  ],
+  "arms": [
+    "binary",
+    "index",
+    "frozen_reuse",
+    "immune"
+  ],
+  "strong_static": "bisect on sorted generic inputs; no structure certificate",
+  "oracle": "derive membership via independently generated arithmetic construction of keys and queries, not bisect or set",
+  "prediction": "median paired CPU gain on normal train; lower bound second smallest residual of 20 normal calibration cases per horizon; nominal >=90% under exchangeability, assess normal and shifted separately; no claim on shifted coverage",
+  "microprobe": "only when lower bound exceeds 5000ns; sample 32 evenly spaced keys and reject if fewer than 24 distinct hashes; measure probe including cost; this is a specific collision signature not universal drift detector",
+  "anytime": "incremental index build in 128-key blocks; CPU budget half median baseline CPU for horizon; check after each block, discard partial index and fallback to exact binary if exceeded; cooperative not hard deadline; charge overhead, deletion and fallback",
+  "evaluation": "randomize arm order per case, no online refit; measure process CPU and wall incl routing/probe/build/teardown; record exact outputs and hashes; setup/calibration and historical cost separate; compare total and per regime, coverage, false abstentions against observed static arm times; 3 forced-budget fallback controls separate",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "thermal": "UNKNOWN",
+  "energy": "UNKNOWN"
+}
