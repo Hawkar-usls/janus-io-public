@@ -1,0 +1,27 @@
+{
+  "schema": "janus.i0.r1.9.fair_pareto.v1",
+  "scope": "OFFLINE_PROXY_NOT_NATIVE",
+  "seed": 19009,
+  "cases_per_cell": 8,
+  "prior_sha256": "c306a1a1e63a11c7c8378e7cbd18fc0807bff963941e0347656a278987ff38f2",
+  "rules_sha256": "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+  "code16_sha256": "d0c9012399a183b234ed03ba7bd064850bffcfbdc41770ac8cc69bdefb1460b7",
+  "code17_sha256": "777bdb6b8f180584ebdb0de72cca23404c6055b54ed9ec2850b26f3bb04e18a2",
+  "arms": [
+    "binary",
+    "index",
+    "r15_frozen",
+    "r16_generic",
+    "r17_hybrid",
+    "r18_selector",
+    "r19_pareto"
+  ],
+  "calibration": "R1.8 historical static arm rows grouped by horizon and risk; independent new seed holdout; one-sided Wilson upper 95% bound per cell on observed overshoot breach probability, no simultaneous or distribution shift guarantee; binary structurally no index build; accept candidate only if upper <=0.20 and historical mean CPU <=0.95 baseline; among eligible choose lowest mean CPU, tie break by name; unknown -> binary",
+  "fair_timing": "outer CPU and wall for all arms, including delegation, exact oracle comparison and output hash. Exclude input generation, order randomization, JSON storage equally. Record internal algorithm time separately. Same call structure for static and adaptive except policy lookup. No new timing calibration; charge setup.",
+  "metrics": "all output digests exact; compare risk breaches and max overshoot across all cases; compare outer CPU and wall vs R1.8, R1.5, binary; evaluate forecast bound descriptively for selected nonbinary group; no promotion if any breach or no gain over R1.5; independent replication required",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}
