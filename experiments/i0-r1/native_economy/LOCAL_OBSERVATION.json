@@ -1,0 +1,125 @@
+{
+  "schema": "janus.i0.r1.9.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "9ced2ff86fd424970c735aa003c2d51b982e3f68",
+  "benchmark_commit": "fe2a211d081cb285639763f261d147861d5d8611",
+  "benchmark_git_blob": "973a3d576db7f774630fbff779e44fe41d16e87f",
+  "benchmark_sha256": "9f423fad81e5928a6f2c79e6db7184904a412d3eb9ea202731c3454b354c4869",
+  "raw_result": {
+    "sha256": "c3fef723a1a3aa4bb161768ad90e0bd3e1c80b8a882f6f890bf1600ea876331e",
+    "bytes": 645024,
+    "storage": "conversation artifact, not full GitHub upload"
+  },
+  "cases": 144,
+  "unique_inputs": 144,
+  "overlap_with_R18": 0,
+  "exact": 1008,
+  "totals": {
+    "binary": {
+      "cpu_ns": 147038261,
+      "wall_ns": 147867167,
+      "breaches": 0
+    },
+    "index": {
+      "cpu_ns": 2823649292,
+      "wall_ns": 2829097132,
+      "breaches": null
+    },
+    "r15_frozen": {
+      "cpu_ns": 93855478,
+      "wall_ns": 94694161,
+      "breaches": 6
+    },
+    "r16_generic": {
+      "cpu_ns": 119953413,
+      "wall_ns": 120339801,
+      "breaches": 21
+    },
+    "r17_hybrid": {
+      "cpu_ns": 98638186,
+      "wall_ns": 98878254,
+      "breaches": 4
+    },
+    "r18_selector": {
+      "cpu_ns": 94796666,
+      "wall_ns": 95068992,
+      "breaches": 1
+    },
+    "r19_pareto": {
+      "cpu_ns": 92541566,
+      "wall_ns": 92799580,
+      "breaches": 0
+    }
+  },
+  "risk": {
+    "selected_nonbinary": 48,
+    "selected_breaches": 0,
+    "strict_max_overshoot_ns": 12332,
+    "relaxed_max_overshoot_ns": 208282,
+    "policy_identical_to_r18": true,
+    "eligible_calibration_cells": [
+      {
+        "h": 8192,
+        "risk_ns": 20000,
+        "arm": "r17_hybrid",
+        "n": 24,
+        "k": 1,
+        "wilson_upper": 0.16684992965212972
+      },
+      {
+        "h": 8192,
+        "risk_ns": 250000,
+        "arm": "r15_frozen",
+        "n": 24,
+        "k": 1,
+        "wilson_upper": 0.16684992965212972
+      },
+      {
+        "h": 8192,
+        "risk_ns": 250000,
+        "arm": "r17_hybrid",
+        "n": 24,
+        "k": 0,
+        "wilson_upper": 0.10131018148894873
+      }
+    ],
+    "selected_rules": "8192 strict R1.7; 8192 relaxed R1.5; otherwise binary",
+    "interpretation": "No causal gain over R1.8: policies identical, run-to-run timing variance; Wilson bounds descriptive and not a hard guarantee; selection and multiple cells not accounted for"
+  },
+  "economy": {
+    "setup_cpu_ns": 12257561,
+    "setup_wall_ns": 13415689,
+    "execution_cpu_ns": 92541566,
+    "current_total_cpu_ns": 104799127,
+    "historical_partial_calibration_cpu_ns": 897193573,
+    "partial_total_cpu_ns": 1001992700,
+    "new_calibration_measurements": 0,
+    "paired_wins_vs_r18": 80,
+    "paired_wins_vs_r15": 70
+  },
+  "native": {
+    "pr": "https://github.com/Hawkar-usls/Janus-Demiurge/pull/822",
+    "run": "https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/46539713890",
+    "status": "queued",
+    "job_id": 142274897905,
+    "steps": [],
+    "weights_verified": false,
+    "native_execution_confirmed": false
+  },
+  "limitations": [
+    "single local environment; synthetic tasks; no independent replication",
+    "historical calibration uses inner timings, outer evaluation is fair but historical costs not remeasured",
+    "Wilson upper bound not simultaneous, not robust to shift, not a hard deadline",
+    "risk metric only index-build overshoot, not entire task deadline",
+    "identical routing policies prevent causal attribution of differences",
+    "partial historical ledger not total lifecycle",
+    "native job queued, no neural evidence",
+    "no learning or production promotion"
+  ],
+  "verdict": "FAIR_LOCAL_EXACT__ZERO_OBSERVED_BREACHES__POLICY_EQUIVALENT__NATIVE_QUEUED",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  }
+}
