@@ -1,0 +1,40 @@
+{
+  "schema": "janus.i0.r1.6.metacognitive_homeostasis.v1",
+  "scope": "OFFLINE_MEMBERSHIP_PROXY",
+  "prior_sha256": "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+  "seed": 16006,
+  "n": 4096,
+  "horizons": [
+    32,
+    1024,
+    8192
+  ],
+  "cases_per_cell": 8,
+  "regimes": [
+    "ordinary",
+    "wide_integer",
+    "late_collisions",
+    "global_collisions",
+    "repeated_queries",
+    "mixed_width"
+  ],
+  "arms": [
+    "binary",
+    "index",
+    "r15_frozen",
+    "r16_generic"
+  ],
+  "oracle": "membership from generated positive index/negative key+1 with strictly spaced sorted keys; no set or bisect in oracle",
+  "r15": "verified prior lower bound and budget; same evenly spaced hash probe and incremental fallback as R1.5",
+  "r16": "no new calibration; if prior lower bound <=5000 use binary; otherwise execute and retain first 64 binary query answers, estimate remaining binary cost from measured CPU, cap incremental index construction at 50% of estimated remaining binary cost (minimum 1000ns), check every 128 keys; abort and continue binary on remaining queries; if build completes use measured sample of next 64 index queries and choose cheaper extrapolated route for remaining queries; no access to regime labels, no claim of universal drift detection",
+  "accounting": "CPU and wall around all routing/probes/partial build/fallback/teardown; charge prior file verification and policy setup separately; no new calibration; historical R1.5 calibration plus R1.3 calibration listed separately; retain raw measurements; report actual vs projected payback",
+  "quality": "all outputs and output hashes match oracle; record aborts and route decisions; randomized arm order; single local runner; descriptive results, no promotion",
+  "native": "separate read-only exam only with authentic pinned weights, safe weights-only loading and no training; otherwise HOLD",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "energy": "UNKNOWN",
+  "thermal": "UNKNOWN"
+}
