@@ -1,0 +1,113 @@
+{
+  "schema": "janus.i0.r1.4.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "18dddf8417179490a33b1df7347a17df3b3fd7a9",
+  "benchmark_commit": "a8892d7bddd2e47cfe8a3b5f7c0dd4685f60b250",
+  "benchmark_git_blob": "b2c1a69ccf0ec203558d02dbec458668372cc2dd",
+  "benchmark_sha256": "25b4f10ff200823b77cacc655e013bd403c637c6f65176dccad3fa7bf789f131",
+  "execution": "Local Python 3.13.5 Linux x86_64, code published after run; local and GitHub blob SHA match. Preregistration committed before run.",
+  "prior_sha256_verified": "1cf85c8f0a6ecabe1a987a00e31a8b82ee4a5873584b4883b8ea9ae9c6c08083",
+  "raw_result": {
+    "sha256": "4710696b1ccb78863bb6e4fe28bd226dd785619e0c812ca76921c451da904ec6",
+    "bytes": 294633,
+    "storage": "conversation attachment; full rows not uploaded to GitHub"
+  },
+  "cases": 208,
+  "unique_input_hashes": 208,
+  "exact": 832,
+  "output_hash_matches": 832,
+  "setup_cpu_ns": 5052911,
+  "setup_wall_ns": 5057786,
+  "historical_calibration_cpu_ns": 484884750,
+  "totals": {
+    "strong_static": {
+      "cpu_ns": 100595608,
+      "wall_ns": 101054917
+    },
+    "always_index": {
+      "cpu_ns": 164052519,
+      "wall_ns": 164411064
+    },
+    "frozen_reuse": {
+      "cpu_ns": 58708970,
+      "wall_ns": 59024890
+    },
+    "budget_guard": {
+      "cpu_ns": 70917435,
+      "wall_ns": 71226994
+    }
+  },
+  "by_regime_cpu_ns": {
+    "stable_generic": {
+      "strong_static": 42937579,
+      "always_index": 39038440,
+      "frozen_reuse": 14365357,
+      "budget_guard": 14267439
+    },
+    "certified_progression": {
+      "strong_static": 9979280,
+      "always_index": 29783943,
+      "frozen_reuse": 13628119,
+      "budget_guard": 10143833
+    },
+    "declared_shift": {
+      "strong_static": 46515971,
+      "always_index": 87311803,
+      "frozen_reuse": 29680839,
+      "budget_guard": 45541667
+    },
+    "unseen_horizon_256": {
+      "strong_static": 1162778,
+      "always_index": 7918333,
+      "frozen_reuse": 1034655,
+      "budget_guard": 964496
+    }
+  },
+  "guard_routes": {
+    "arithmetic": 64,
+    "bisect": 120,
+    "index": 24
+  },
+  "coverage": {
+    "nominal": 0.9,
+    "observed": 0.609375,
+    "covered": 39,
+    "total": 64,
+    "verdict": "FAIL_NOMINAL_COVERAGE"
+  },
+  "economics": {
+    "guard_with_setup_cpu_ns": 75970346,
+    "guard_with_setup_and_historical_calibration_cpu_ns": 560855096,
+    "guard_extra_cpu_vs_frozen_reuse_ns": 12208465,
+    "guard_wins_vs_strong_static": 109,
+    "guard_wins_vs_always_index": 156,
+    "guard_wins_vs_frozen": 123
+  },
+  "native": {
+    "status": "HOLD",
+    "checkpoint_git_blob": "ca774f8e440be4aa7277eea89fb9a2b80c8d4f98",
+    "checkpoint_bytes_declared": 1798547,
+    "checkpoint_declared_sha256": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662",
+    "checkpoint_bytes_verified": false,
+    "tachyon_engine_git_blob": "0b99661ea8f7d7ad76fa5e0884cc66e3b470f00b",
+    "native_execution": false
+  },
+  "limitations": [
+    "single local run; no independent environment",
+    "declared shift only; no silent drift detection",
+    "no live interruption or resource quota",
+    "prior R1.3 holdout used as calibration for new independent-seed workload, not as new holdout",
+    "oracle shares binary implementation with baseline; exact agreement not independent validation of that implementation",
+    "trusted progression metadata supplied by generator; not inferred or externally authenticated",
+    "no separate memory/energy/thermal measurement",
+    "no live BEACON delivery"
+  ],
+  "verdict": "REUSE_LOCAL_GAIN__UNCERTAINTY_AND_FULL_LIFECYCLE_HOLD",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "thermal": "UNKNOWN",
+  "energy": "UNKNOWN"
+}
