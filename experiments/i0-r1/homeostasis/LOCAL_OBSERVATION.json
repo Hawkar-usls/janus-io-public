@@ -1,0 +1,153 @@
+{
+  "schema": "janus.i0.r1.6.local_observation.v1",
+  "scope": "OFFLINE_PROXY_SINGLE_ENVIRONMENT",
+  "preregistration_commit": "45575219a23d61295324fed0364d5312ac759c34",
+  "code_commit": "27b916995e0b26f7a68056c33e8e6141efc3b4d7",
+  "code_git_blob": "f4eb1026dc9891845089c27495f094faed0893d5",
+  "code_sha256": "d0c9012399a183b234ed03ba7bd064850bffcfbdc41770ac8cc69bdefb1460b7",
+  "execution": "Actual local Python 3.13.5 Linux x86_64 run; preregistration before run, published source readback Git blob matches local git hash-object after ordering correction",
+  "prior_sha256_verified": "0b1ce331a3d23988bb20a6d689e3661c2f43c3f892620f1816e2a3061d553ad3",
+  "raw_result": {
+    "sha256": "0489bf3256cffc1d38e76cb651b849725530490cab940b69a2b4ed2d32b1b2c0",
+    "bytes": 303527,
+    "storage": "conversation downloadable attachment, not full GitHub upload"
+  },
+  "cases": 144,
+  "unique_input_hashes": 144,
+  "exact": 576,
+  "setup_cpu_ns": 3517829,
+  "setup_wall_ns": 3525148,
+  "new_calibration_cpu_ns": 0,
+  "historical_r13_r15_calibration_cpu_ns": 897193573,
+  "totals": {
+    "binary": {
+      "cpu_ns": 149005698,
+      "wall_ns": 149448844,
+      "exact": 144
+    },
+    "index": {
+      "cpu_ns": 2885780926,
+      "wall_ns": 2894932382,
+      "exact": 144
+    },
+    "r15_frozen": {
+      "cpu_ns": 87356213,
+      "wall_ns": 87814986,
+      "exact": 144
+    },
+    "r16_generic": {
+      "cpu_ns": 121231065,
+      "wall_ns": 121727263,
+      "exact": 144
+    }
+  },
+  "by_regime_cpu_ns": {
+    "ordinary": [
+      26941331,
+      3149835,
+      3996454,
+      4885351
+    ],
+    "wide_integer": [
+      46033461,
+      18662795,
+      18938233,
+      24847338
+    ],
+    "late_collisions": [
+      17821080,
+      151147618,
+      32071027,
+      34810690
+    ],
+    "global_collisions": [
+      19261850,
+      2702505389,
+      19904591,
+      44442415
+    ],
+    "repeated_queries": [
+      13908863,
+      3048908,
+      2987120,
+      4027167
+    ],
+    "mixed_width": [
+      25039113,
+      7266381,
+      9458788,
+      8218104
+    ]
+  },
+  "regime_column_order": [
+    "binary",
+    "index",
+    "r15_frozen",
+    "r16_generic"
+  ],
+  "routes": {
+    "r15_frozen": {
+      "binary": 48,
+      "hash_reject": 16,
+      "build_abort": 33,
+      "index": 47,
+      "query_fallback": 0
+    },
+    "r16_generic": {
+      "binary": 48,
+      "hash_reject": 0,
+      "build_abort": 37,
+      "index": 58,
+      "query_fallback": 1
+    }
+  },
+  "aborts_by_regime": {
+    "ordinary": 0,
+    "wide_integer": 5,
+    "late_collisions": 16,
+    "global_collisions": 16,
+    "repeated_queries": 0,
+    "mixed_width": 0
+  },
+  "probe_cpu_ns": 2889035,
+  "probe_cpu_scope": "initial binary prefix only; second index prefix included in total arm CPU but not separately recorded",
+  "reused_query_answers": 9920,
+  "max_build_budget_overshoot_ns": 3206164,
+  "sum_build_budget_overshoot_ns": 10874672,
+  "wins": {
+    "binary": 74,
+    "index": 84,
+    "r15_frozen": 45
+  },
+  "cost_with_setup_ns": 124748894,
+  "cost_with_history_ns": 1021942467,
+  "observed_execution_saving_vs_binary_ns": 27774633,
+  "observed_setup_inclusive_saving_vs_binary_ns": 24256804,
+  "extra_execution_cpu_vs_r15_frozen_ns": 33874852,
+  "native": {
+    "status": "HOLD",
+    "source_commit": "9dcc1ca4085da458ce09d733579cd54349f83890",
+    "declared_checkpoint_sha256": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662",
+    "checkpoint_blob": "ca774f8e440be4aa7277eea89fb9a2b80c8d4f98",
+    "blocker": "Pinned public raw download failed; GitHub blob fetch UTF-8 decode error; no weight bytes or native runtime exam",
+    "native_execution": false
+  },
+  "limitations": [
+    "local synthetic workload, no independent replication",
+    "no new calibrated prediction coverage measured",
+    "cooperative block check overshoots CPU cap, not hard deadline",
+    "generic strategy loses to R1.5 and binary on late/global collisions",
+    "specialized hash check remains useful",
+    "historical calibration is a partial cost ledger, not all research costs",
+    "prior frozen comparator is reimplementation, not executed original R1.5 file",
+    "no native JANUS/TACHYON, live BEACON, memory/thermal/energy measurements"
+  ],
+  "verdict": "LOCAL_EXACT__GENERIC_LOSES_TO_FROZEN__FULL_COST_AND_NATIVE_HOLD",
+  "authority": {
+    "learning": false,
+    "dispatch": false,
+    "scientific_promotion": false
+  },
+  "thermal": "UNKNOWN",
+  "energy": "UNKNOWN"
+}
