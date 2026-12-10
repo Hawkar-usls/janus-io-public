@@ -1,0 +1,50 @@
+{
+  "authority_delta": 0,
+  "checks": {
+    "byte_comparison_recomputed": true,
+    "negative_result_preserved": true,
+    "original_run_independence_reverified": false
+  },
+  "claim_admitted": false,
+  "index": 0,
+  "input_edge": null,
+  "payload": {
+    "claim_admitted": false,
+    "elapsed_seconds_reported": 120.049,
+    "exact_match": false,
+    "historical_source": {
+      "blob": "e93e9a5ff113cc5efb8783d5a5420af408b281da",
+      "commit": "70b4c9afdfe069835131933a45028b16ff7ef37d",
+      "path": "registry/uap/JANUS-I0-RETRO-SHA-TRIAL-42113589660-RESULT-v1.0.json",
+      "repo": "Hawkar-usls/janus-meta-registry",
+      "sha256": "e325845585990008e907b0ee2dcd3a2919b2bc2cb717d918b1024780113846bc"
+    },
+    "historical_source_sha256": "e325845585990008e907b0ee2dcd3a2919b2bc2cb717d918b1024780113846bc",
+    "matching_bits": 107,
+    "new_measurement": false,
+    "physical_retrocausality_established": false,
+    "receive_run": 42113589660,
+    "send_run": 42113610517,
+    "total_bits": 256,
+    "training_allowed": false,
+    "trial_id": "i0-retro-42113589660"
+  },
+  "payload_sha256": "bad7909d01a26af67163c529b588ffa3a2a201ef8176b50719aeb73b3460cf9a",
+  "receipt_sha256": "0b75ffc5d97b687bb6fe4390ce43bb003d805ee367ebc98d0566d3098a27617d",
+  "repository": "Hawkar-usls/janus-io-public",
+  "run_id": 48560925174,
+  "schema": "janus.agape.r36.relay_receipt.v1",
+  "source_pins": [
+    {
+      "blob": "e93e9a5ff113cc5efb8783d5a5420af408b281da",
+      "commit": "70b4c9afdfe069835131933a45028b16ff7ef37d",
+      "path": "registry/uap/JANUS-I0-RETRO-SHA-TRIAL-42113589660-RESULT-v1.0.json",
+      "repo": "Hawkar-usls/janus-meta-registry",
+      "sha256": "e325845585990008e907b0ee2dcd3a2919b2bc2cb717d918b1024780113846bc"
+    }
+  ],
+  "stage": "I0",
+  "training_allowed": false,
+  "trial": "AGAPE-R36-I0-AIFC-20261210-01",
+  "workflow_head": "16c3c8ab0eb19f0cee00550905a9092953ce92b8"
+}
